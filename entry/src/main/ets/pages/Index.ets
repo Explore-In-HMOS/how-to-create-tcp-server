@@ -12,10 +12,9 @@ struct Index {
 
   startHttpServer() {
     initTCPServer(4567, async (request) => {
-      this.logs.push("New request: " + request.url)
-      console.log(JSON.stringify(request))
+      this.logs.push('New request: ' + request.url)
       return {
-        status: "200 OK",
+        status: '200 OK',
         result: `This is my mobile server.${JSON.stringify(request, null, 2)}`,
       }
     });
@@ -25,7 +24,7 @@ struct Index {
     RelativeContainer() {
       Scroll() {
         Column() {
-          Text("Server up @4567 port.")
+          Text('Server up @4567 port.')
             .id('HelloWorld')
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
