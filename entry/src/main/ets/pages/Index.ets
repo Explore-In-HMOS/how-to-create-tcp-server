@@ -3,7 +3,6 @@ import { initTCPServer } from '../lib/http_server';
 @Entry
 @Component
 struct Index {
-  @State message: string = 'Hello World';
   @State logs: Array<string> = [];
 
   onPageShow(): void {
@@ -12,10 +11,10 @@ struct Index {
 
   startHttpServer() {
     initTCPServer(4567, async (request) => {
-      this.logs.push('New request: ' + request.url)
+      this.logs.push(`New request: ${request.url}`)
       return {
         status: '200 OK',
-        result: `This is my mobile server.${JSON.stringify(request, null, 2)}`,
+        result: `This is my mobile server.${JSON.stringify(request, null, 2)}`
       }
     });
   }
@@ -30,7 +29,7 @@ struct Index {
             .fontWeight(FontWeight.Bold)
           ForEach(this.logs, (data: string) => {
             Text(data)
-          })
+          }, (item: string, index: number) => item)
         }
         .alignItems(HorizontalAlign.Center)
         .justifyContent(FlexAlign.Center)

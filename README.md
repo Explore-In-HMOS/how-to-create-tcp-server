@@ -1,8 +1,8 @@
 > **Note:** To access all shared projects, get information about environment setup, and view other guides, please visit [Explore-In-HMOS-Wearable Index](https://github.com/Explore-In-HMOS-Wearable/hmos-index).
 
-# How to implement a web on Huawei watch 5
+# How to implement a TCP Server
 
-The `Wearable Web Server Codelab` is an educational project designed to demonstrate how to implement a web server on
+This project is an educational project designed to demonstrate how to implement a web server on
 Huawei wearable devices using socket connections. This codelab serves as a foundational tutorial for developers who want
 to understand network communication capabilities on HarmonyOS wearables.
 
@@ -36,7 +36,7 @@ To test the web server functionality on real devices, follow these steps:
 
 ### Prerequisites
 
-- Server and client must be connected same Wi-Fi network 
+- Server and client must be connected same Wi-Fi network
 - HTTP client (browser, curl, or Postman) for testing
 
 ### Setup Instructions
@@ -47,10 +47,10 @@ To test the web server functionality on real devices, follow these steps:
    ```bash
    # Simple GET request
    curl http://localhost:6060
-   
+
    # POST request with data
    curl -X POST http://localhost:6060/test -d "key=value&name=example"
-   
+
    # GET request with query parameters
    curl http://localhost:6060/api?param1=hello&param2=world
    ```
@@ -76,7 +76,7 @@ entry/src/main/ets/
 │       http_server.ts
 ├───pages
 │       Index.ets
-└─── 
+└───
 ```
 
 # Constraints and Restrictions

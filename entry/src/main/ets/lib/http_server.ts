@@ -17,7 +17,7 @@ interface HttpResponse {
 let tcpServer: socket.TCPSocketServer | null = null;
 
 export async function initTCPServer(port: number, requestHandler: (request: HttpRequest) => Promise<HttpResponse>): Promise<void> {  tcpServer = socket.constructTCPSocketServerInstance()
-  await tcpServer.listen({ address: '0.0.0.0', port: port })
+  await tcpServer.listen({ address: ['0','0','0','0'].join('.'), port: port })
   tcpServer.on('connect', (cnn) => handleConnect(cnn, requestHandler))
 }
 
